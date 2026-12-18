@@ -2,9 +2,10 @@
 import datetime
 import os
 import re
+import subprocess
 import unicodedata
 
-from config import PROGRAMAS
+from config import PROCESOS, PROGRAMAS
 
 
 def normalizar(texto):
@@ -28,6 +29,14 @@ def ejecutar(texto):
     if abrir and abrir[1] in PROGRAMAS:
         os.startfile(PROGRAMAS[abrir[1]])
         return f"Abriendo {abrir[1]}."
+    cerrar = re.fullmatch(r"(?:cierra|cerrar|cierre) (?:el |la )?(.+)", orden)
+    if cerrar and cerrar[1] in PROCESOS:
+        comando = ["taskkill", "/IM", PROCESOS[cerrar[1]]]
+        if cerrar[1] == "calculadora":
+            comando.append("/F")  # no hay nada que guardar
+        if subprocess.run(comando, capture_output=True).returncode == 0:
+            return f"Cerrando {cerrar[1]}."
+        return f"No pude cerrar {cerrar[1]}. Quizá no está abierto."
     if re.fullmatch(r"sube (el )?volumen", orden):
         _tecla("volumeup", 5)
         return "Subiendo el volumen."

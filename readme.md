@@ -16,12 +16,13 @@ Asistente de voz local para Windows, en español.
 ## Uso
 
     .venv\Scripts\python jarvis.py --texto    (prueba con teclado)
-    .venv\Scripts\python jarvis.py            (con voz: di "Hey Jarvis")
+    .venv\Scripts\python jarvis.py            (con voz: di "Jarvis, abre la calculadora")
 
 La primera vez con voz descarga los modelos (necesita internet).
 
 ## Órdenes
 
 abre (bloc de notas, calculadora, explorador, navegador, youtube, spotify, steam),
+cierra (bloc de notas, calculadora, spotify, steam),
 sube/baja el volumen, pausa, siguiente canción, qué hora es.
 Lo demás lo responde el modelo. Ajustes en `config.py`.

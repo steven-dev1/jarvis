@@ -2,7 +2,5 @@ requests
 numpy
 sounddevice
 faster-whisper
-openwakeword
-onnxruntime
 pyttsx3
 pyautogui
